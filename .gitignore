@@ -1,0 +1,11 @@
+.vercel
+.env*
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Editor temporary files
+*.swp
+*.swo
+*~
