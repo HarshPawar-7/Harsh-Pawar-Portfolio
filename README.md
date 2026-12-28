@@ -24,7 +24,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly works too, exce
 
 ## Common edits
 
-- **Add a project:** copy an `<li>` in `.gallery` (with a screenshot) or `.projects` (with a drawing), give it a new `id`, and set `data-tags` to any of `health`, `ml`, `web`. The filter and Find pick it up.
+- **Add a project:** copy an `<li>` in `#wall`, with a screenshot or a drawing, give it a new `id`, and set `data-tags` to any of `health`, `ml`, `web`. The filter and Find pick it up.
 - **Page colour:** the header, hero and contact section use `--tint` in `styles.css`. Blue is the default, and each paper colour sets its own page, tile and drawing colours.
 - **Share image:** `assets/share.jpg` (1200 × 630) is what shows when the link is posted. Remake it if the hero changes.
 - **Updated date:** also change `lastmod` in `sitemap.xml`.

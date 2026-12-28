@@ -224,22 +224,20 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 
 /* Project list */
 .list-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.25rem 2rem;padding-bottom:1.75rem;position:relative}
-.gallery li:target{outline:3px solid var(--pen);outline-offset:.75rem}
 .where{font-size:1rem}
 span.where{color:var(--ink-soft)}
 
-.gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-bottom:1.5rem}
-.gallery li{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;align-content:start}
-.gallery a{color:var(--ink);text-decoration:none}
-.gallery img,.gallery pre{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid var(--rule);border-radius:4px}
-.gallery pre{margin:0;padding:5cqi;background:var(--ink);color:#dfe6f7;font:clamp(.65rem,4.1cqi,.95rem)/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
-.gallery pre span{color:#ffb39c}
-.gallery h3{padding-top:.85rem}
-.gallery a:hover h3{color:var(--pen);text-decoration:underline;text-underline-offset:.18em}
-.gallery a:hover img,.gallery a:hover pre{border-color:var(--pen)}
+.wall a{color:var(--ink);text-decoration:none}
+.wall img,.wall pre{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid var(--rule);border-radius:4px}
+.wall pre{margin:0;padding:5cqi;background:var(--ink);color:#dfe6f7;font:clamp(.65rem,4.1cqi,.95rem)/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+.wall pre span{color:#ffb39c}
+.wall h3{padding-top:.85rem}
+.wall .art+h3{padding-top:.1rem}
+.wall a:hover h3{color:var(--pen);text-decoration:underline;text-underline-offset:.18em}
+.wall a:hover img,.wall a:hover pre{border-color:var(--pen)}
 
 /* Tiles: white, with a solid lower edge like a key on a keyboard */
-.panel,.case,.job:not(.lead),.gallery li,.projects li,.band{background:var(--paper);border:1px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--edge)}
+.panel,.case,.job:not(.lead),.wall li,.band{background:var(--paper);border:1px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--edge)}
 .panel{padding:clamp(1.25rem,2.6vw,1.9rem)}
 .sub{padding-top:.75rem;max-width:40rem}
 .case{padding:clamp(1.25rem,3.5vw,3rem);margin-top:2rem}
@@ -247,15 +245,17 @@ span.where{color:var(--ink-soft)}
 .case .try{background:var(--page);border-radius:10px}
 .job:not(.lead){padding:clamp(1.25rem,2.6vw,1.75rem)}
 .job.lead{border-radius:16px;box-shadow:0 4px 0 var(--pen-dark)}
-.gallery li{padding:.7rem .7rem 1.1rem}
-.gallery li>:not(a),.gallery h3{padding-inline:.5rem}
-.gallery img,.gallery pre{border-radius:9px}
-.gallery li:has(a:hover),.projects li:has(a:hover){border-color:var(--pen);box-shadow:0 4px 0 var(--pen)}
-.projects li:target,.gallery li:target{outline:3px solid var(--pen);outline-offset:4px}
-.projects{display:grid;gap:1.25rem}
-.projects li{display:grid;grid-template-rows:auto auto 1fr auto;gap:.35rem;padding:.7rem .7rem 1.1rem}
-.projects li>:not(svg){padding-inline:.5rem}
-.projects .where{justify-self:start;padding-top:.3rem}
+.wall img,.wall pre{border-radius:9px}
+.wall li:has(a:hover){border-color:var(--pen);box-shadow:0 4px 0 var(--pen)}
+.wall li:target{outline:3px solid var(--pen);outline-offset:4px}
+
+/* Project wall: tiles of different heights, packed like bricks. Without JavaScript it is a plain grid */
+.wall{display:grid;gap:1.25rem;align-items:start}
+.wall li{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;padding:.7rem .7rem 1.1rem}
+.wall li>:not(a):not(svg),.wall li>a.where,.wall h3{padding-inline:.5rem}
+.wall .where{justify-self:start}
+.wall a.where{color:var(--pen);text-decoration:underline}
+.wall.packed{grid-auto-rows:1px;grid-auto-flow:dense;row-gap:0}
 
 /* Drawings share one set of inks */
 .art{display:block;width:100%;height:8rem;background:var(--wash);border-radius:9px;margin-bottom:.65rem;padding:1rem}
@@ -378,7 +378,6 @@ dialog::backdrop{background:rgb(27 36 64/.45)}
   .portrait{justify-self:end;width:min(100%,68vh)}
   .chart{max-width:max(50rem,calc((100vh - 13rem)*1.493));margin-inline:auto}
   .band{grid-template-columns:auto auto auto auto;justify-content:space-between}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plate{margin-top:0}
   .stage{width:100%;margin-left:0}
   .pin path{display:inline}
@@ -398,7 +397,7 @@ dialog::backdrop{background:rgb(27 36 64/.45)}
   .case{grid-template-columns:1fr 1fr}
   .flip .case-text{order:2}
   .contact-grid{grid-template-columns:1fr 1fr}
-  .projects,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wall,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
   .bento>*{grid-column:span 2}
   .bento>.paperwork{grid-column:span 4;grid-template-columns:1fr 13rem;align-items:center;gap:2rem}
@@ -407,7 +406,7 @@ dialog::backdrop{background:rgb(27 36 64/.45)}
   .print-text{position:sticky;top:9rem;align-self:start}
   .recorder{justify-self:end}
 }
-@media (min-width:64rem){.projects{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery{grid-template-columns:repeat(6,minmax(0,1fr))}.gallery li{grid-column:span 2}.gallery:not(.some) li:nth-child(-n+2){grid-column:span 3}}
+@media (min-width:64rem){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:40rem){
   .bar{top:-3.4rem}
   .bar nav{order:3;width:100%;flex-wrap:wrap;justify-content:space-between;gap:0 .6rem}

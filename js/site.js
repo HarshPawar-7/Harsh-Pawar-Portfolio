@@ -133,12 +133,20 @@
   views.hidden = false;
 
   /* ---- Project filter, kept in the URL so a filtered list can be shared ---- */
-  const filters = $("filters"), items = [...document.querySelectorAll(".gallery > li, .projects > li")];
+  const filters = $("filters"), items = [...$("wall").children];
+  // Each tile spans as many 1px rows as it is tall, plus the gap, so the next one tucks in under it
+  const wall = $("wall");
+  const pack = () => {
+    const tall = items.map(li => li.hidden ? 0 : li.getBoundingClientRect().height);
+    const gap = parseFloat(getComputedStyle(wall).columnGap);
+    items.forEach((li, i) => { li.style.gridRowEnd = tall[i] ? `span ${Math.ceil(tall[i] + gap)}` : ""; });
+    wall.classList.add("packed");
+  };
   const filter = tag => {
     const btn = filters.querySelector(`[data-filter="${CSS.escape(tag)}"]`) || filters.firstElementChild;
     tag = btn.dataset.filter; press(filters, btn);
     items.forEach(li => { li.hidden = tag !== "all" && !li.dataset.tags.split(" ").includes(tag); });
-    document.querySelector(".gallery").classList.toggle("some", tag !== "all");
+    pack();
     return tag;
   };
   const setFilter = tag => {
@@ -151,6 +159,8 @@
   filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.filter); });
   filter(new URLSearchParams(location.search).get("show") || "all");
   filters.hidden = false;
+  const sizes = new ResizeObserver(pack);
+  items.forEach(li => sizes.observe(li));
   // A link to a project that is filtered out should still land on it
   const reveal = hash => { const el = hash.length > 1 && $(hash.slice(1)); if (el && el.hidden) setFilter("all"); };
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) reveal(a.getAttribute("href")); });
@@ -159,7 +169,7 @@
   const dlg = $("find"), input = $("findInput"), list = $("findList");
   const targets = [
     ...[...document.querySelectorAll("main section[id]:not(.hero)")].map(s => [s.querySelector("h2").textContent, s.id]),
-    ...[...document.querySelectorAll(".case, .gallery > li, .projects > li")].map(p => [p.querySelector("h3").textContent, p.id])
+    ...[...document.querySelectorAll(".case, .wall > li")].map(p => [p.querySelector("h3").textContent, p.id])
   ];
   let shown = [], active = 0;
   const mark = () => {
