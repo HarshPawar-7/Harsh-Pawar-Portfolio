@@ -11,22 +11,54 @@ const QUIZ = [
 ];
 const FOCUS = { heart: [2.3, .5], brain: [3, .9], stomach: [2.3, .36], arteries: [1, 0] }; // zoom, height on the body
 
+const RAD = Math.PI / 180, turnBy = d => ((d + 540) % 360 + 360) % 360 - 180;
+
+/* Which way you face, in degrees clockwise. The raw compass angle jumps when a phone is held upright,
+   so this adds the directions the back camera and the top of the screen point in: one of them is always level. */
+export function heading(alpha, beta, gamma, screenAngle = 0) {
+  const [a, b, g, t] = [alpha, beta, gamma, screenAngle].map(v => v * RAD), { sin, cos } = Math;
+  const east = -(cos(a) * sin(g) + sin(a) * sin(b) * cos(g)) + sin(t) * (cos(a) * cos(g) - sin(a) * sin(b) * sin(g)) - cos(t) * sin(a) * cos(b);
+  const north = -(sin(a) * sin(g) - cos(a) * sin(b) * cos(g)) + sin(t) * (sin(a) * cos(g) + cos(a) * sin(b) * sin(g)) + cos(t) * cos(a) * cos(b);
+  return Math.atan2(east, north) / RAD;
+}
+
+/* Takes headings and returns how far to turn. Smooths hard when the phone is still and lightly when it moves,
+   then ignores wobble smaller than this phone's own sensor noise, so a still phone gives a still room. */
+export function steady() {
+  let raw = null, was = 0, smooth = 0, speed = 0, held = 0, noise = .3, then = 0;
+  return (deg, now) => {
+    if (raw === null) { raw = smooth = held = deg; then = now; return 0; }
+    const dt = Math.min(.1, Math.max(.004, (now - then) / 1000)), step = turnBy(deg - raw), mix = hz => 1 - Math.exp(-2 * Math.PI * hz * dt);
+    then = now; raw += step;
+    noise += (Math.min(6, Math.abs(step - was) / 2) - noise) * mix(.3); was = step;
+    speed += (step / dt - speed) * mix(1);
+    smooth += (raw - smooth) * mix(.7 + .08 * Math.max(0, Math.abs(speed) - 4));
+    const slack = Math.min(3, .25 + noise), off = smooth - held;
+    if (Math.abs(off) <= slack) return 0;
+    const by = off - Math.sign(off) * slack; held += by; return by;
+  };
+}
+
 export async function start(stage) {
   const $ = s => stage.querySelector(s), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const room = $(".room"), wins = [...stage.querySelectorAll(".glass")], dock = [...stage.querySelectorAll("[data-win]")];
+  const room = $(".room"), hint = $("#lvHint"), wins = [...stage.querySelectorAll(".glass")], dock = [...stage.querySelectorAll("[data-win]")];
   const WIDTH = 1900, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* ---- Looking around ---- */
   let quit = () => {};
+  let pan = null, moving = false;
   let view = 0, aim = 0, frame = 0, top = 10;
   const range = () => Math.max(0, WIDTH - stage.clientWidth);
-  const slide = () => {
-    view += (aim - view) * (still ? 1 : .16);
-    if (Math.abs(aim - view) < .4) view = aim;
+  let tick = 0;
+  const slide = now => {
+    const dt = Math.min(50, now - tick); tick = now;
+    view += (aim - view) * (still || pan ? 1 : 1 - Math.exp(-dt / (moving ? 45 : 110)));
+    if (Math.abs(aim - view) < .3) view = aim;
     room.style.transform = `translate3d(${-view}px,0,0)`;
     frame = view === aim ? 0 : requestAnimationFrame(slide);
   };
-  const look = x => { aim = clamp(x, 0, range()); if (!frame) frame = requestAnimationFrame(slide); };
+  const go = () => { if (!frame) { tick = performance.now(); frame = requestAnimationFrame(slide); } };
+  const look = x => { aim = clamp(x, 0, range()); go(); };
   const lookAt = w => look(w.offsetLeft + w.offsetWidth / 2 - stage.clientWidth / 2);
 
   /* ---- Windows ---- */
@@ -64,9 +96,8 @@ export async function start(stage) {
     // Tabbing to a window that is out of view turns towards it, instead of the browser scrolling the stage
     w.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) lookAt(w); stage.scrollLeft = 0; });
   });
-  let pan = null;
-  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".glass,.dock")) { pan = [e.clientX, aim]; stage.setPointerCapture(e.pointerId); stage.classList.add("held"); } });
-  stage.addEventListener("pointermove", e => { if (pan) look(pan[1] - (e.clientX - pan[0]) * 1.4); });
+  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".glass,.dock,.invite")) { pan = [e.clientX, aim]; stage.setPointerCapture(e.pointerId); stage.classList.add("held"); } });
+  stage.addEventListener("pointermove", e => { if (pan) { look(pan[1] - (e.clientX - pan[0]) * 1.4); if (Math.abs(e.clientX - pan[0]) > 40) hint.hidden = true; } });
   for (const t of ["pointerup", "pointercancel"]) stage.addEventListener(t, () => { pan = null; stage.classList.remove("held"); });
 
   // Levora's cursor: a ring between the fingertips that closes when you pinch
@@ -83,28 +114,34 @@ export async function start(stage) {
   $("#lvHome").addEventListener("click", () => { wins.forEach(w => show(w, true)); arrange(); look((WIDTH - stage.clientWidth) / 2); });
 
   /* ---- On a phone, turning it looks around ---- */
-  const turn = $("#lvTurn"), tip = document.getElementById("lvTip");
+  const turn = $("#lvTurn"), invite = $("#lvInvite"), begin = $("#lvBegin");
   if (matchMedia("(pointer: coarse)").matches && window.DeviceOrientationEvent) {
-    let zero = null, base = 0, on = false, heard = false;
-    const heading = e => {
+    let filter = null, heard = false, turned = 0;
+    const say = t => { hint.querySelector("span").textContent = t; hint.hidden = false; };
+    const feel = e => {
       if (e.alpha === null) return;
       heard = true;
-      if (zero === null) { zero = e.alpha; base = aim; }
-      let d = zero - e.alpha; d = ((d + 540) % 360) - 180;
-      look(base + d * 14);
+      const by = filter(heading(e.alpha, e.beta, e.gamma, screen.orientation?.angle ?? window.orientation ?? 0), e.timeStamp);
+      if (!by || pan) return; // a finger on the room wins
+      look(aim + by * 13);
+      turned += Math.abs(by); if (turned > 25) hint.hidden = true;
     };
-    turn.hidden = false;
-    turn.addEventListener("click", async () => {
-      on = !on; turn.setAttribute("aria-pressed", String(on)); zero = null;
-      if (!on) { removeEventListener("deviceorientation", heading); return; }
+    const stop = () => { moving = false; turn.setAttribute("aria-pressed", "false"); removeEventListener("deviceorientation", feel); };
+    const move = async () => {
+      invite.hidden = true;
       try { if (DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission() !== "granted") throw 0; }
-      catch { on = false; turn.setAttribute("aria-pressed", "false"); tip.textContent = "Motion access is off. Drag the room to look around."; return; }
-      addEventListener("deviceorientation", heading);
-      setTimeout(() => { if (on && !heard) tip.textContent = "This phone doesn’t report turning. Drag the room to look around."; }, 1500);
-    });
+      catch { say("Motion access is off. Drag to look around."); return; }
+      filter = steady(); heard = false; turned = 0; moving = true; turn.setAttribute("aria-pressed", "true");
+      addEventListener("deviceorientation", feel); say("Turn slowly left and right");
+      setTimeout(() => { if (moving && !heard) { stop(); say("This phone can’t sense turning. Drag to look around."); } }, 1500);
+    };
+    turn.hidden = false; invite.hidden = false; hint.hidden = true;
+    turn.addEventListener("click", () => { if (moving) { stop(); hint.hidden = true; } else move(); });
+    begin.addEventListener("click", () => { move(); turn.focus({ preventScroll: true }); });
+    $("#lvDrag").addEventListener("click", () => { invite.hidden = true; say("Drag to look around"); turn.focus({ preventScroll: true }); });
   }
 
-  stage.hidden = false; arrange(); view = aim = range() / 2; slide();
+  stage.hidden = false; arrange(); view = aim = range() / 2; slide(performance.now());
   let wide = stage.clientWidth;
   new ResizeObserver(() => { if (stage.clientWidth !== wide) { wide = stage.clientWidth; arrange(); look(range() / 2); } }).observe(stage);
 
@@ -151,7 +188,7 @@ export async function start(stage) {
     ask.textContent = `${q + 1} of ${QUIZ.length}. What’s glowing?`; said.textContent = ""; next.hidden = true; picks.hidden = false;
     for (const b of picks.children) { b.disabled = false; b.removeAttribute("aria-pressed"); }
   };
-  const asking = on => { stage.classList.toggle("asking", on); if (stage.clientWidth < 700) { arrange(); lookAt(wins[on ? 0 : 2]); } };
+  const asking = on => { if (on) hint.hidden = true; stage.classList.toggle("asking", on); if (stage.clientWidth < 700) { arrange(); lookAt(wins[on ? 0 : 2]); } };
   const rest = () => { glow = null; zGoal = 1; zoom.value = 1; wake(); picks.hidden = true; q = -1; asking(false); };
   quit = () => { if (q < 0) return; rest(); ask.textContent = "What’s glowing? Four quick questions on the 3D body."; said.textContent = ""; next.hidden = false; next.textContent = "Start the quiz"; };
   next.addEventListener("click", () => {
