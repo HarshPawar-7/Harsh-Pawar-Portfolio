@@ -28,6 +28,9 @@ Then open <http://localhost:8000>. Opening `index.html` directly works too, exce
 - **Page colour:** the header, hero and contact section use `--tint` in `styles.css`. Blue is the default, and each paper colour sets its own page, tile and drawing colours.
 - **Share image:** `assets/share.jpg` (1200 × 630) is what shows when the link is posted. Remake it if the hero changes.
 - **Updated date:** also change `lastmod` in `sitemap.xml`.
+- **IIT Bombay photos:** originals live in `assets/IITB/`, which git and Vercel ignore. The site uses the smaller `assets/work/iitb-*.webp` copies.
+- **Certificates:** put the image in `assets/certificates/` and copy an `<li>` in `#hand`. The fan spaces itself for any number of cards. Keep images landscape, about 1100 × 845.
+- **Brain scans:** the demo shows the answers saved in the GitHub notebook. It does not run the model.
 - **Your photo:** `assets/harsh.webp` is a cutout with a transparent background, 1000 × 942.
 - **Résumé:** replace `assets/Harsh_Resume-1.pdf`, keeping the name. Then remake the picture the recorder prints: `pdftoppm -r 130 -png -singlefile assets/Harsh_Resume-1.pdf resume`, and save `resume.png` as `assets/resume.webp`.
 - **Real robot photos:** replace the `assets/vasuki-*.webp` files, then update the caption in `index.html` and the descriptions in `js/site.js`. The current images are AI-generated concept renders and are labelled that way.

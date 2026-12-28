@@ -113,11 +113,20 @@
     <h2 id="experience-title">Experience</h2>
     <div class="jobs">
       <article class="job lead">
-        <p class="when">July 2026 to now</p>
-        <h3>Research and development intern, IIT Bombay</h3>
-        <p>I’m working on a connected scalp cooling device, which can help patients keep their hair during chemotherapy. It joins sensors, a mobile app and encrypted hospital records.</p>
-        <ul class="kit" aria-label="Tools used"><li>React Native</li><li>ESP32</li><li>Raspberry Pi</li><li>MQTT</li><li>HL7 FHIR</li></ul>
+        <div class="lead-text">
+          <p class="when">July 2026 to now</p>
+          <h3>Research and development intern, IIT Bombay</h3>
+          <p>Chemotherapy often makes people lose their hair. Cooling the scalp during treatment can help them keep it. I’m working on the connected side of a cooling device, so its readings reach an app and the patient’s hospital record.</p>
+          <ol class="flow" aria-label="How the device connects">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><b>Cooling device</b><span>ESP32 and Raspberry Pi</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 19h2"/></svg><b>Mobile app</b><span>React Native, over MQTT</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM12 10v7M8.500 13.500h7"/></svg><b>Hospital record</b><span>HL7 FHIR, AES encrypted</span></li>
+          </ol>
+        </div>
+        <img class="unit" src="assets/work/iitb-unit.webp" width="900" height="1408" loading="lazy" alt="The ExiNovus unit: a tall white cabinet with an angled touchscreen and a mannequin head on top">
       </article>
+      <figure class="job shot"><img src="assets/work/iitb-lab.webp" width="900" height="1200" loading="lazy" alt="People gathered around the open cooling unit in a workshop, one looking closely at its tubing"><figcaption>Working on the unit in the lab.</figcaption></figure>
+      <figure class="job shot"><img src="assets/work/iitb-team.webp" width="1200" height="900" loading="lazy" alt="Six people sitting together and smiling in front of research posters"><figcaption>The team at IIT Bombay.</figcaption></figure>
       <article class="job">
         <p class="when">March 2025 to now</p>
         <h3>Machine learning research intern, Vidyalankar Institute of Technology</h3>
@@ -132,7 +141,7 @@
   </section>
 
   <section class="wrap" id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Three projects, with what I learned</h2>
+    <h2 id="work-title">Four projects, with what I learned</h2>
 
     <article class="case" id="marathi">
       <div class="case-text">
@@ -179,7 +188,32 @@
       </div>
     </article>
 
-    <article class="case flip" id="vasuki">
+    <article class="case" id="brain-tumour">
+      <div class="case-text">
+        <h3>Reading brain scans for tumours</h3>
+        <p>I retrained an image model, VGG16, to sort MRI scans into three tumour types or none.</p>
+        <p class="stack">TensorFlow and Keras. <a href="https://github.com/HarshPawar-7/Brain-Tumour-Detection" target="_blank" rel="noopener">Read the brain scan notebook</a></p>
+      </div>
+      <p class="finding">It got 1,244 of 1,311 test scans right. About half of its 67 mistakes were mixing up two types, glioma and meningioma.</p>
+      <div class="lightbox">
+        <div class="strip" id="scans" role="group" aria-label="Choose a scan">
+          <button type="button" data-name="Meningioma" data-sure="99.3" aria-pressed="true"><img src="assets/scans/meningioma.webp" width="512" height="512" loading="lazy" alt="Brain MRI"><span>Scan 1</span></button>
+          <button type="button" data-name="No tumour" data-sure="99.6" aria-pressed="false"><img src="assets/scans/none.webp" width="512" height="512" loading="lazy" alt="Brain MRI"><span>Scan 2</span></button>
+          <button type="button" data-name="Glioma" data-sure="99.9" aria-pressed="false"><img src="assets/scans/glioma.webp" width="512" height="512" loading="lazy" alt="Brain MRI"><span>Scan 3</span></button>
+          <button type="button" data-name="Pituitary tumour" data-sure="100" aria-pressed="false"><img src="assets/scans/pituitary.webp" width="512" height="512" loading="lazy" alt="Brain MRI"><span>Scan 4</span></button>
+        </div>
+        <div class="guess" id="guess" hidden>
+          <h4 id="ask">What does scan 1 show?</h4>
+          <div class="seg" id="answers" role="group" aria-labelledby="ask">
+            <button type="button">Glioma</button><button type="button">Meningioma</button><button type="button">Pituitary tumour</button><button type="button">No tumour</button>
+          </div>
+          <p class="reveal" id="reveal" role="status">Make a guess to see what the model said.</p>
+        </div>
+      </div>
+      <p class="fine wide">The model’s answers are the ones saved in my notebook. Not for diagnosis.</p>
+    </article>
+
+    <article class="case" id="vasuki">
       <div class="case-text">
         <h3>VASUKI, a snake robot for search and rescue</h3>
         <p class="finding">A student-built robot meant to go into collapsed buildings before the rescuers do.</p>
@@ -200,7 +234,7 @@
       </figure>
     </article>
 
-    <article class="case" id="optimizer">
+    <article class="case flip" id="optimizer">
       <div class="case-text">
         <h3>Can trained agents beat a simple portfolio?</h3>
         <p>I trained three kinds of AI agent to manage ten US stocks, then tested them on four years of unseen prices.</p>
@@ -241,10 +275,6 @@
       <li data-tags="health web" id="poshan">
         <a href="https://github.com/HarshPawar-7/Child-Health-Plan" target="_blank" rel="noopener"><img src="assets/work/poshan.webp" width="960" height="600" loading="lazy" alt="Poshan AI screen with a form for a child’s age, weight and meals"><h3>Poshan AI</h3></a>
         <p>Checks a child’s nutrition and suggests meals.</p><span class="where">Code on GitHub</span>
-      </li>
-      <li data-tags="health ml" id="brain-tumour">
-        <a href="https://github.com/HarshPawar-7/Brain-Tumour-Detection" target="_blank" rel="noopener"><img src="assets/work/mri.webp" width="960" height="600" loading="lazy" alt="Three brain MRI scans from the test set"><h3>Brain tumour classifier</h3></a>
-        <p>Names the tumour type in an MRI scan. 95% right on 1,311 test scans.</p><span class="where">Notebook on GitHub</span>
       </li>
       <li data-tags="health ml web" id="diabinsight">
         <a href="https://github.com/HarshPawar-7/Diab-Insight" target="_blank" rel="noopener"><img src="assets/work/diab.webp" width="960" height="600" loading="lazy" alt="DiabInsight home page offering a 7-day health challenge"><h3>DiabInsight</h3></a>
@@ -344,23 +374,25 @@ clean_df, recipe = clean(
         <h3>Odoo Hackathon, national finalist</h3>
         <p>Also Avishkar at district level, and DJ Sanghvi Hackathon Unplugged 2.0.</p>
       </article>
-      <div class="panel half">
-        <h3>Along the way</h3>
-        <ul class="log">
-          <li><time datetime="2024-10">October 2024</time><div><b>AI Builder Labs</b> Certificate from Hack2skill</div></li>
-          <li><time datetime="2024-08">August 2024</time><div><b>IEEE student branch</b> Technical head on the web team until 2025. I ran technical workshops.</div></li>
-          <li><time datetime="2024">Summer 2024</time><div><b>GirlScript Summer of Code</b> Open-source contributor. Badges: Postman Challenge, Code Luminary, Git Explorer, Pull Expert.</div></li>
-          <li><time datetime="2024-03">March 2024</time><div><b>TCS iON Career Edge</b> Young Professional certificate</div></li>
+      <article class="panel half">
+        <p class="when">August 2024 to 2025</p>
+        <h3>Technical head, IEEE student branch</h3>
+        <p>On the web team. I ran technical workshops.</p>
+      </article>
+      <article class="panel half">
+        <p class="when">Summer 2024</p>
+        <h3>GirlScript Summer of Code</h3>
+        <p>Open-source contributor, with badges for Postman Challenge, Code Luminary, Git Explorer and Pull Expert.</p>
+      </article>
+      <div class="panel table" id="certificates">
+        <div class="table-head"><h3>Certificates</h3><button type="button" class="link" id="shuffle" hidden>Shuffle</button></div>
+        <ul class="hand" id="hand" style="--count:2">
+          <li style="--o:-0.5;--n:0"><button type="button" data-title="Supervised Machine Learning: Regression and Classification" data-by="DeepLearning.AI and Stanford Online, on Coursera, November 2024" data-url="https://coursera.org/share/93b85f413b2c96440cf18fc76ef29044"><span class="inner"><img class="face" src="assets/certificates/coursera-ml.webp" width="1100" height="844" alt="Coursera certificate for Supervised Machine Learning, issued to Harsh Sandip Pawar"><span class="back" aria-hidden="true"></span></span></button></li>
+          <li style="--o:0.5;--n:1"><button type="button" data-title="Postman API Fundamentals Student Expert" data-by="Postman, November 2024" data-url="https://badgr.com/public/assertions/U8eQhv7tQk6Q_ZjJ96s4lQ"><span class="inner"><img class="face" src="assets/certificates/postman-api.webp" width="1100" height="844" alt="Postman API Fundamentals Student Expert badge"><span class="back" aria-hidden="true"></span></span></button></li>
         </ul>
-      </div>
-      <div class="panel half">
-        <h3>Certificates</h3>
-        <ul class="certs">
-          <li><a href="https://coursera.org/share/93b85f413b2c96440cf18fc76ef29044" target="_blank" rel="noopener"><b>Supervised Machine Learning</b></a> DeepLearning.AI on Coursera</li>
-          <li><a href="https://badgr.com/public/assertions/U8eQhv7tQk6Q_ZjJ96s4lQ" target="_blank" rel="noopener"><b>Postman API Fundamentals</b></a> Student Expert</li>
-          <li><b>Data visualisation</b> Tata Group, on Forage</li>
-          <li><b>Introduction to IoT and Embedded Systems</b></li>
-        </ul>
+        <p class="picked" id="picked" role="status"></p>
+        <p class="also"><b>Also completed:</b> AI Builder Labs (Hack2skill), data visualisation (Tata Group, on Forage), TCS iON Career Edge, and Introduction to IoT and Embedded Systems.</p>
+        <noscript><p><a href="https://coursera.org/share/93b85f413b2c96440cf18fc76ef29044">See the machine learning certificate</a>, <a href="https://badgr.com/public/assertions/U8eQhv7tQk6Q_ZjJ96s4lQ">see the Postman certificate</a></p></noscript>
       </div>
     </div>
   </section>

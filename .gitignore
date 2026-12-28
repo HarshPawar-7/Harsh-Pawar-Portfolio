@@ -9,3 +9,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Full-size original photos; the site uses the copies in assets/work
+assets/IITB/

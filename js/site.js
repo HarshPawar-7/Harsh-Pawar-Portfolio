@@ -101,6 +101,23 @@
   $("examples").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { box.value = b.dataset.text; check(); } });
   $("try").hidden = false;
 
+  /* ---- Brain scans: guess first, then see the answer the model gave in the notebook ---- */
+  const scans = $("scans"), answers = $("answers"), said = $("reveal"), prompt = said.textContent;
+  let scan = scans.firstElementChild;
+  scans.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    scan = b; press(scans, b); press(answers, null); said.textContent = prompt;
+    $("ask").textContent = `What does scan ${[...scans.children].indexOf(b) + 1} show?`;
+  });
+  answers.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    press(answers, b);
+    const { name, sure } = scan.dataset;
+    said.textContent = `${b.textContent === name ? "You and the model agree." : "The model disagrees."} It said ${name.toLowerCase()}, with ${sure}% confidence, and the dataset’s label is the same.`;
+    scan.querySelector("span").textContent = name;
+  });
+  $("guess").hidden = false;
+
   /* ---- VASUKI views ---- */
   const VIEWS = {
     front: ["assets/vasuki-front.webp", "Concept render of VASUKI from the front: a teal snake head with a camera set into its forehead"],
@@ -121,6 +138,7 @@
     const btn = filters.querySelector(`[data-filter="${CSS.escape(tag)}"]`) || filters.firstElementChild;
     tag = btn.dataset.filter; press(filters, btn);
     items.forEach(li => { li.hidden = tag !== "all" && !li.dataset.tags.split(" ").includes(tag); });
+    document.querySelector(".gallery").classList.toggle("some", tag !== "all");
     return tag;
   };
   const setFilter = tag => {
@@ -181,6 +199,50 @@
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("findKey").textContent = "⌘ K";
   $("findOpen").hidden = false;
+
+  /* ---- Certificates: a hand of cards, dealt once when it comes into view ---- */
+  const hand = $("hand"), picked = $("picked"), wait = ms => new Promise(r => setTimeout(r, ms));
+  const invite = "Pick a card to see its details.";
+  picked.textContent = invite;
+  const drop = () => { hand.querySelectorAll("li.up").forEach(li => li.classList.remove("up")); picked.textContent = invite; };
+  hand.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || hand.classList.contains("deck")) return;
+    const li = b.parentElement, was = li.classList.contains("up");
+    drop(); if (was) return;
+    li.classList.add("up");
+    const t = document.createElement("b"); t.textContent = b.dataset.title;
+    picked.replaceChildren(t, document.createElement("br"), b.dataset.by);
+    if (b.dataset.url) {
+      const a = document.createElement("a"); a.href = b.dataset.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "View certificate";
+      picked.append(". ", a);
+    }
+  });
+  // Fan positions come from the number of cards, so adding one needs no CSS
+  const place = () => {
+    const n = hand.children.length;
+    hand.style.setProperty("--count", n);
+    [...hand.children].forEach((li, i) => { li.style.setProperty("--o", (i - (n - 1) / 2) * Math.min(1, 5 / n)); li.style.setProperty("--n", i); });
+  };
+  place();
+  const deal = async () => {
+    hand.style.setProperty("--lag", "70ms"); hand.classList.remove("deck");
+    await wait(900); hand.style.removeProperty("--lag");
+  };
+  $("shuffle").addEventListener("click", async e => {
+    e.target.disabled = true; drop();
+    if (!still) { hand.classList.add("deck"); await wait(550); }
+    const cards = [...hand.children];
+    cards.push(cards.shift()); // the top card goes to the back, so every shuffle changes the order
+    hand.append(...cards);
+    place();
+    if (!still) { await wait(60); await deal(); }
+    e.target.disabled = false;
+  });
+  $("shuffle").hidden = false;
+  if (!still) {
+    hand.classList.add("deck");
+    new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); deal(); } }, { threshold: .6 }).observe(hand);
+  }
 
   /* ---- Résumé: prints once when it scrolls into view, then on request ---- */
   const rec = $("recorder"), sheet = rec.querySelector(".sheet"), wave = rec.querySelector(".screen svg"), go2 = $("printGo");
