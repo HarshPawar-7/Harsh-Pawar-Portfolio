@@ -42,7 +42,7 @@
     canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.strokeStyle = getComputedStyle(canvas).color;
-    ctx.lineWidth = 1.7; ctx.lineJoin = "round";
+    ctx.lineWidth = 2.2; ctx.lineJoin = "round";
   };
 
   let mode = "resting";
@@ -52,7 +52,7 @@
     // The strip draws itself once on load, then stops
     const t0 = performance.now(), total = w / PX_PER_S;
     const intro = now => {
-      const k = Math.min(1, (now - t0) / 1600);
+      const k = Math.min(1, (now - t0) / 2200);
       drawnTo = k < 1 ? total * k : Infinity;
       render();
       if (k < 1) frame = requestAnimationFrame(intro);
@@ -78,6 +78,8 @@
       const bpm = Math.round(60 * (beats.length - 1) / (beats.at(-1) - beats[0]));
       msg = bpm > 220 ? "That’s faster than a heart can go. Try once more, one tap per beat."
         : `About ${bpm} beats per minute, from ${beats.length} taps. A typical resting adult is between 60 and 100.`;
+      if (bpm <= 220) dispatchEvent(new CustomEvent("pulse", { detail: bpm }));
+      if (bpm <= 220 && !still) msg += " Scroll down and the heart will beat at your pace.";
     }
     help.textContent = msg; status.textContent = msg;
   };
@@ -110,7 +112,11 @@
 
   /* ---- Paper colour ---- */
   const pick = document.getElementById("paperPick");
-  const setPaper = v => { document.documentElement.dataset.paper = v; };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const setPaper = v => {
+    document.documentElement.dataset.paper = v;
+    theme.content = getComputedStyle(document.documentElement).getPropertyValue("--tint").trim();
+  };
   try {
     const saved = pick.querySelector(`input[value="${localStorage.getItem("paper")}"]`);
     if (saved) { saved.checked = true; setPaper(saved.value); }

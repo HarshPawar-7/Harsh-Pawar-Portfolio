@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Harsh Pawar, biomedical engineering student and developer</title>
 <meta name="description" content="Harsh Pawar studies biomedical engineering at Vidyalankar Institute of Technology, Mumbai, and builds software and machine learning models for healthcare.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#aecbfa">
 <meta property="og:title" content="Harsh Pawar">
 <meta property="og:description" content="Biomedical engineering student in Mumbai. Software and machine learning for healthcare.">
 <meta property="og:type" content="website">
@@ -14,31 +14,39 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harsh Pawar">
+<meta name="twitter:description" content="Biomedical engineering student in Mumbai. Software and machine learning for healthcare.">
+<meta property="og:image:alt" content="Harsh Pawar, beside his name, above an ECG strip">
 <link rel="canonical" href="https://harsh-pawar-portfolio.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fbe3e3'/%3E%3Cpath d='M2 18h8l2 3 4-16 4 20 2-7h8' fill='none' stroke='%231b2440' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23aecbfa'/%3E%3Cpath d='M2 18h8l2 3 4-16 4 20 2-7h8' fill='none' stroke='%231b2440' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Harsh Pawar", "url": "https://harsh-pawar-portfolio.vercel.app/", "image": "https://harsh-pawar-portfolio.vercel.app/assets/share.jpg", "description": "Biomedical engineering student who builds software and machine learning for healthcare.", "affiliation": [{"@type": "CollegeOrUniversity", "name": "Vidyalankar Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "IIT Bombay"}], "knowsAbout": ["Biomedical engineering", "Machine learning", "Python", "React"], "sameAs": ["https://github.com/HarshPawar-7", "https://www.linkedin.com/in/harsh-pawar-biomengineer"]}</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
-<header class="bar wrap">
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
   <a class="name" href="#top" translate="no">Harsh Pawar</a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
     <a href="#skills">Skills</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
   </nav>
   <button type="button" class="find-open" id="findOpen" aria-haspopup="dialog" hidden>Find <kbd id="findKey">Ctrl K</kbd></button>
+  </div>
+  <svg class="progress" id="progress" aria-hidden="true"><path/></svg>
 </header>
 
 <main>
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="hero-top"><div class="wrap hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title">I’m Harsh, a biomedical engineering student who builds software for healthcare.</h1>
+        <h1 id="hero-title">Harsh<br> Pawar</h1>
+        <p class="lede">I’m a biomedical engineering student who builds software for healthcare.</p>
         <p>At IIT Bombay I’m helping build a scalp cooling device for people going through chemotherapy.</p>
         <p class="actions">
           <a class="btn" href="assets/Harsh_Resume-1.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a>
@@ -47,7 +55,7 @@
         </p>
       </div>
       <div class="portrait"><img src="assets/harsh.webp" width="1000" height="942" alt="Harsh Pawar in a navy checked blazer and light blue shirt" fetchpriority="high"></div>
-    </div>
+    </div></div>
 
     <figure class="ecg">
       <div class="paper"><canvas id="trace" role="img" aria-label="An illustrated ECG trace on chart paper"></canvas></div>
@@ -59,9 +67,9 @@
         </div>
         <fieldset class="swatches" id="paperPick" hidden>
           <legend>Paper</legend>
-          <label><input type="radio" name="paper" value="red" checked><span>Red</span></label>
+          <label><input type="radio" name="paper" value="blue" checked><span>Blue</span></label>
           <label><input type="radio" name="paper" value="green"><span>Green</span></label>
-          <label><input type="radio" name="paper" value="blue"><span>Blue</span></label>
+          <label><input type="radio" name="paper" value="red"><span>Red</span></label>
         </fieldset>
         <p class="scale">Drawn to clinical scale: one large square is 0.2&nbsp;seconds. Not a medical reading.</p>
       </figcaption>
@@ -79,6 +87,7 @@
   <section class="film" id="map" aria-labelledby="map-title">
     <div class="wrap">
       <h2 id="map-title">Where my work sits on the body</h2>
+      <p id="heartNote" hidden></p>
       <div class="plate" id="plate">
         <div class="chart"><div class="body"><div class="stage">
           <img src="assets/body/still.webp" width="840" height="1500" alt="">
@@ -100,6 +109,28 @@
     </div>
   </section>
 
+  <section class="wrap" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <div class="jobs">
+      <article class="job lead">
+        <p class="when">July 2026 to now</p>
+        <h3>Research and development intern, IIT Bombay</h3>
+        <p>I’m working on a connected scalp cooling device, which can help patients keep their hair during chemotherapy. It joins sensors, a mobile app and encrypted hospital records.</p>
+        <ul class="kit" aria-label="Tools used"><li>React Native</li><li>ESP32</li><li>Raspberry Pi</li><li>MQTT</li><li>HL7 FHIR</li></ul>
+      </article>
+      <article class="job">
+        <p class="when">March 2025 to now</p>
+        <h3>Machine learning research intern, Vidyalankar Institute of Technology</h3>
+        <p>Building a stock valuation model and the data collection behind it.</p>
+      </article>
+      <article class="job">
+        <p class="when">2024, remote</p>
+        <h3>Web developer, Non Malignant</h3>
+        <p>Designed and built this cancer awareness NGO’s website.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="wrap" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Three projects, with what I learned</h2>
 
@@ -107,7 +138,7 @@
       <div class="case-text">
         <h3>Teaching a model to read Marathi sentiment</h3>
         <p>Marathi has 83&nbsp;million speakers but little labelled data. I tested whether shuffled copies of the training sentences would help.</p>
-        <p>They didn’t: my best model scored 80.13% without them and 79.73% with them.</p>
+        <p class="finding">They didn’t: my best model scored 80.13% without them and 79.73% with them.</p>
         <p class="stack">scikit-learn, trained on 12,114 tweets from L3Cube-MahaSent</p>
       </div>
       <figure class="case-fig">
@@ -128,7 +159,7 @@
         <div class="try-in">
           <h4>Try the model yourself</h4>
           <label for="tryText">Write something in Marathi, or pick an example</label>
-          <textarea id="tryText" lang="mr" rows="2" maxlength="600" autocomplete="off" spellcheck="false"></textarea>
+          <textarea id="tryText" lang="mr" rows="2" maxlength="600" autocomplete="off" spellcheck="false">रस्त्यावर खूप खड्डे आहेत, कोणी लक्ष देत नाही.</textarea>
           <ul class="examples" id="examples">
             <li><button type="button" lang="mr" data-text="वाढदिवसाच्या हार्दिक शुभेच्छा!">वाढदिवसाच्या हार्दिक शुभेच्छा!</button> <span>Happy birthday!</span></li>
             <li><button type="button" lang="mr" data-text="रस्त्यावर खूप खड्डे आहेत, कोणी लक्ष देत नाही.">रस्त्यावर खूप खड्डे आहेत, कोणी लक्ष देत नाही.</button> <span>The road is full of potholes and nobody cares.</span></li>
@@ -137,11 +168,11 @@
           <button type="button" class="btn" id="tryGo">Check sentiment</button>
         </div>
         <div class="try-out">
-          <p class="verdict" id="verdict" role="status">The result will show here.</p>
+          <p class="verdict" id="verdict" role="status">It reads this as negative.</p>
           <dl class="odds" id="odds">
-            <div><dt>Negative</dt><dd><i></i><span>0%</span></dd></div>
-            <div><dt>Neutral</dt><dd><i></i><span>0%</span></dd></div>
-            <div><dt>Positive</dt><dd><i></i><span>0%</span></dd></div>
+            <div class="best"><dt>Negative</dt><dd><i style="transform:scaleX(.83)"></i><span>83%</span></dd></div>
+            <div><dt>Neutral</dt><dd><i style="transform:scaleX(.11)"></i><span>11%</span></dd></div>
+            <div><dt>Positive</dt><dd><i style="transform:scaleX(.06)"></i><span>6%</span></dd></div>
           </dl>
           <p class="fine">The real model, running in your browser. What you type stays on your device. The first check downloads 1.3&nbsp;MB.</p>
         </div>
@@ -151,7 +182,7 @@
     <article class="case flip" id="vasuki">
       <div class="case-text">
         <h3>VASUKI, a snake robot for search and rescue</h3>
-        <p>A student-built robot meant to go into collapsed buildings before the rescuers do.</p>
+        <p class="finding">A student-built robot meant to go into collapsed buildings before the rescuers do.</p>
         <p>My software marks possible people on its live camera feed, and lets a rescuer and a trapped person swap text and voice notes. It’s a prototype, with a detector that hasn’t been trained on rubble yet.</p>
         <p class="stack">Python, Streamlit, YOLO11n</p>
         <p><a href="https://github.com/HarshPawar-7/Adappt-5.O" target="_blank" rel="noopener">Read the VASUKI code</a></p>
@@ -173,7 +204,7 @@
       <div class="case-text">
         <h3>Can trained agents beat a simple portfolio?</h3>
         <p>I trained three kinds of AI agent to manage ten US stocks, then tested them on four years of unseen prices.</p>
-        <p>On average, none beat simply splitting the money equally.</p>
+        <p class="finding">On average, none beat simply splitting the money equally.</p>
         <p class="stack">Stable-Baselines3, Streamlit. For research only, not investment advice.</p>
         <p><a href="https://github.com/HarshPawar-7/Agentic-Portfolio-Optimizer" target="_blank" rel="noopener">Read the optimizer code and results</a></p>
       </div>
@@ -240,97 +271,123 @@ clean_df, recipe = clean(
       </li>
     </ul>
     <ul class="projects">
-      <li data-tags="health ml" id="glucose"><h3>Glucose forecasting</h3><p>Predicts blood glucose with an average error of 8.91&nbsp;mg/dL.</p><span class="where">No public code yet</span></li>
-      <li data-tags="health web" id="inqueuebator"><h3>InQueueBator</h3><p>Shows patients and staff how long the hospital wait is.</p><span class="where">No public code yet</span></li>
-      <li data-tags="health web" id="clinicsetu"><h3>ClinicSetu</h3><p>A token queue for small clinics, in English, Hindi and Marathi.</p><span class="where">Demo on sample data</span></li>
-      <li data-tags="health web" id="claimsetu"><h3>ClaimSetu</h3><p>Checks insurance claims for missing papers before they’re sent.</p><span class="where">In progress</span></li>
-      <li data-tags="health ml" id="breast-cancer"><h3>Breast cancer classifier</h3><p>Sorts tumours using 30 cell measurements.</p><a class="where" href="https://github.com/HarshPawar-7/Breast-Cancer-Detection" target="_blank" rel="noopener" aria-label="Breast cancer classifier notebook on GitHub">Notebook on GitHub</a></li>
-      <li data-tags="health ml web" id="mindcare"><h3>MindCare</h3><p>An AI companion for everyday mental wellbeing.</p><span class="where">No public code yet</span></li>
-      <li data-tags="web" id="batchcapsule"><h3>BatchCapsule</h3><p>A private yearbook and time capsule for my batch.</p><span class="where">Private to our batch</span></li>
-      <li data-tags="ml web" id="style-me"><h3>Style-Me</h3><p>Suggests clothes that suit your skin tone.</p><a class="where" href="https://github.com/HarshPawar-7/Style-Me" target="_blank" rel="noopener" aria-label="Style-Me code on GitHub">Code on GitHub</a></li>
-      <li data-tags="ml" id="stockinator"><h3>Stockinator</h3><p>Estimates what a stock is worth from four valuation methods.</p><a class="where" href="https://github.com/HarshPawar-7/Stockinator" target="_blank" rel="noopener" aria-label="Stockinator code on GitHub">Code on GitHub</a></li>
+      <li data-tags="health ml" id="glucose"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><path class="l" d="M12 62C34 62 40 30 62 32S92 70 116 62s26-34 48-30"/><path class="l dash" d="M164 32c20 4 24 30 64 22"/><circle class="s" cx="164" cy="32" r="6"/></svg><h3>Glucose forecasting</h3><p>Predicts blood glucose with an average error of 8.91&nbsp;mg/dL.</p><span class="where">No public code yet</span></li>
+      <li data-tags="health web" id="inqueuebator"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><g transform="translate(36 0)"><circle class="s" cx="0" cy="36" r="10"/><path class="s" d="M-16 76c0-14 6-22 16-22s16 8 16 22z"/></g><g transform="translate(84 0)"><circle class="f" cx="0" cy="36" r="10"/><path class="f" d="M-16 76c0-14 6-22 16-22s16 8 16 22z"/></g><g transform="translate(132 0)"><circle class="f" cx="0" cy="36" r="10"/><path class="f" d="M-16 76c0-14 6-22 16-22s16 8 16 22z"/></g><g transform="translate(180 0)"><circle class="f" cx="0" cy="36" r="10"/><path class="f" d="M-16 76c0-14 6-22 16-22s16 8 16 22z"/></g><circle class="w" cx="214" cy="26" r="15"/><path class="l" d="M214 17v9l6 4"/></svg><h3>InQueueBator</h3><p>Shows patients and staff how long the hospital wait is.</p><span class="where">No public code yet</span></li>
+      <li data-tags="health web" id="clinicsetu"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><g transform="rotate(-6 85 48)"><path class="w" d="M42 20h80v18a10 10 0 0 0 0 20v18H42V58a10 10 0 0 0 0-20z"/><text x="82" y="60">23</text></g><g transform="rotate(5 160 50)"><path class="s" d="M118 24h80v18a10 10 0 0 0 0 20v18h-80V62a10 10 0 0 0 0-20z"/><text class="i" x="158" y="64">२३</text></g></svg><h3>ClinicSetu</h3><p>A token queue for small clinics, in English, Hindi and Marathi.</p><span class="where">Demo on sample data</span></li>
+      <li data-tags="health web" id="claimsetu"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><path class="w" d="M72 10h96v78H72z"/><path class="l" d="m84 28 5 5 9-10M84 50l5 5 9-10"/><path class="l thin" d="M110 28h44M110 50h36"/><path class="l dash" d="M83 66h14v12H83zM110 72h30"/></svg><h3>ClaimSetu</h3><p>Checks insurance claims for missing papers before they’re sent.</p><span class="where">In progress</span></li>
+      <li data-tags="health ml" id="breast-cancer"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><circle class="w" cx="62" cy="34" r="19"/><circle class="f2" cx="64" cy="33" r="6.8"/><circle class="s" cx="104" cy="58" r="23"/><circle class="n" cx="106" cy="57" r="8.3"/><circle class="w" cx="148" cy="32" r="20"/><circle class="f2" cx="150" cy="31" r="7.2"/><circle class="w" cx="60" cy="74" r="14"/><circle class="f2" cx="62" cy="73" r="5.0"/><circle class="s" cx="150" cy="74" r="17"/><circle class="n" cx="152" cy="73" r="6.1"/><circle class="w" cx="190" cy="54" r="18"/><circle class="f2" cx="192" cy="53" r="6.5"/></svg><h3>Breast cancer classifier</h3><p>Sorts tumours using 30 cell measurements.</p><a class="where" href="https://github.com/HarshPawar-7/Breast-Cancer-Detection" target="_blank" rel="noopener" aria-label="Breast cancer classifier notebook on GitHub">Notebook on GitHub</a></li>
+      <li data-tags="health ml web" id="mindcare"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><path class="w" d="M34 14h92a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H62L46 68V56H34a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z"/><path class="l thin" d="M42 30h70M42 41h44"/><path class="s" d="M152 38h54a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10h-4v10l-14-10h-36a10 10 0 0 1-10-10V48a10 10 0 0 1 10-10z"/><path class="k" d="M168 55v1M190 55v1M169 65c6 6 15 6 21 0"/></svg><h3>MindCare</h3><p>An AI companion for everyday mental wellbeing.</p><span class="where">No public code yet</span></li>
+      <li data-tags="web" id="batchcapsule"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><g transform="rotate(-14 120 48)"><path class="w" d="M120 22h48a26 26 0 0 1 0 52h-48z"/><path class="s" d="M120 22H72a26 26 0 0 0 0 52h48z"/><path class="w" d="M66 34h34v28H66z"/><circle class="s" cx="83" cy="44" r="5"/><path class="s" d="M73 60c1-8 5-10 10-10s9 2 10 10z"/></g></svg><h3>BatchCapsule</h3><p>A private yearbook and time capsule for my batch.</p><span class="where">Private to our batch</span></li>
+      <li data-tags="ml web" id="style-me"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><path class="s" d="m92 20-26 12 8 20 10-4v34h52V48l10 4 8-20-26-12c-6 10-30 10-36 0z"/><circle cx="190" cy="20" r="10" fill="#f1c9a5" stroke="#1b2440" stroke-width="2"/><circle cx="190" cy="48" r="10" fill="#b87b4f" stroke="#1b2440" stroke-width="2"/><circle cx="190" cy="76" r="10" fill="#5f3a24" stroke="#1b2440" stroke-width="2"/></svg><h3>Style-Me</h3><p>Suggests clothes that suit your skin tone.</p><a class="where" href="https://github.com/HarshPawar-7/Style-Me" target="_blank" rel="noopener" aria-label="Style-Me code on GitHub">Code on GitHub</a></li>
+      <li data-tags="ml" id="stockinator"><svg class="art" viewBox="0 0 240 96" aria-hidden="true"><path class="f" d="M34 56h24v28H34zM72 40h24v44H72zM110 48h24v36h-24zM148 30h24v54h-24z"/><path class="l dash" d="M22 42h176"/><circle class="s" cx="206" cy="42" r="8"/></svg><h3>Stockinator</h3><p>Estimates what a stock is worth from four valuation methods.</p><a class="where" href="https://github.com/HarshPawar-7/Stockinator" target="_blank" rel="noopener" aria-label="Stockinator code on GitHub">Code on GitHub</a></li>
     </ul>
   </section>
 
-  <section class="wrap" id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">Experience</h2>
-    <div class="jobs">
-      <article class="job lead">
-        <p class="when">July 2026 to now</p>
-        <h3>Research and development intern, IIT Bombay</h3>
-        <p>I’m working on a connected scalp cooling device, which can help patients keep their hair during chemotherapy. It joins sensors, a mobile app and encrypted hospital records.</p>
-        <ul class="kit" aria-label="Tools used"><li>React Native</li><li>ESP32</li><li>Raspberry Pi</li><li>MQTT</li><li>HL7 FHIR</li></ul>
-      </article>
-      <article class="job">
-        <p class="when">March 2025 to now</p>
-        <h3>Machine learning research intern, Vidyalankar Institute of Technology</h3>
-        <p>Building a stock valuation model and the data collection behind it.</p>
-      </article>
-      <article class="job">
-        <p class="when">2024, remote</p>
-        <h3>Web developer, Non Malignant</h3>
-        <p>Designed and built this cancer awareness NGO’s website.</p>
-      </article>
-    </div>
-  </section>
-
   <section class="wrap" id="skills" aria-labelledby="skills-title">
-    <div class="report">
-      <div class="report-head">
-        <h2 id="skills-title">Skills report</h2>
-        <dl>
-          <div><dt>Name</dt><dd>Harsh Pawar</dd></div>
-          <div><dt>Reported</dt><dd>December 2026</dd></div>
-          <div><dt>Reviewed by</dt><dd>Himself, so check the evidence</dd></div>
-        </dl>
+    <h2 id="skills-title">Skills, with the evidence</h2>
+    <p class="sub">I graded these myself, so each one links to where I used it.</p>
+    <div class="skills">
+      <div class="panel strong">
+        <h3>Strong</h3>
+        <ul>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg><div><h4>Python</h4><p><a href="#quickprep">quickprep</a>, <a href="#optimizer">portfolio optimizer</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="20" cy="12" r="2"/><path d="m7 7 3 3.500M7 17l3-3.500M14.500 12H18"/></svg><div><h4>Machine learning</h4><p><a href="#glucose">Glucose forecasting</a>, <a href="#marathi">Marathi sentiment</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><div><h4>Language models and text</h4><p><a href="#marathi">Marathi sentiment</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/></svg><div><h4>React and Next.js</h4><p><a href="#poshan">Poshan AI</a>, <a href="#batchcapsule">BatchCapsule</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></svg><div><h4>SQL</h4><p><a href="#poshan">Poshan AI</a> (PostgreSQL)</p></div></li>
+        </ul>
       </div>
-      <table>
-        <thead><tr><th scope="col">Skill</th><th scope="col">Where I’ve used it</th><th scope="col">Level</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Python</th><td><a href="#quickprep">quickprep</a>, <a href="#optimizer">portfolio optimizer</a></td><td>Strong</td></tr>
-          <tr><th scope="row">Machine learning</th><td><a href="#glucose">Glucose forecasting</a>, <a href="#marathi">Marathi sentiment</a></td><td>Strong</td></tr>
-          <tr><th scope="row">Language models and text</th><td><a href="#marathi">Marathi sentiment</a></td><td>Strong</td></tr>
-          <tr><th scope="row">React and Next.js</th><td><a href="#poshan">Poshan AI</a>, <a href="#batchcapsule">BatchCapsule</a></td><td>Strong</td></tr>
-          <tr><th scope="row">SQL</th><td><a href="#poshan">Poshan AI</a> (PostgreSQL)</td><td>Strong</td></tr>
-          <tr><th scope="row">Connected devices (ESP32, Raspberry Pi)</th><td><a href="#experience">Scalp cooling device</a></td><td class="learn">Learning</td></tr>
-          <tr><th scope="row">MongoDB, Express and Node</th><td><a href="#inqueuebator">InQueueBator</a></td><td class="learn">Learning</td></tr>
-          <tr><th scope="row">Computer vision</th><td><a href="#brain-tumour">Brain tumour classifier</a>, <a href="#vasuki">VASUKI</a></td><td class="learn">Learning</td></tr>
-          <tr><th scope="row">Cloud deployment</th><td><a href="#tanush">Tanush Enterprises</a> (Vercel)</td><td class="learn">Learning</td></tr>
-          <tr><th scope="row">Excel and Power BI</th><td>Practice dashboards</td><td class="learn">Learning</td></tr>
-        </tbody>
-      </table>
+      <div class="panel">
+        <h3>Still learning</h3>
+        <ul>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><div><h4>Connected devices</h4><p><a href="#experience">Scalp cooling device</a> (ESP32, Raspberry Pi)</p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM8 7.500h.01M8 16.500h.01"/></svg><div><h4>MongoDB, Express and Node</h4><p><a href="#inqueuebator">InQueueBator</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0z"/><circle cx="12" cy="12" r="3"/></svg><div><h4>Computer vision</h4><p><a href="#brain-tumour">Brain tumour classifier</a>, <a href="#vasuki">VASUKI</a></p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.500 4.500 0 0 1 0 9z"/></svg><div><h4>Cloud deployment</h4><p><a href="#tanush">Tanush Enterprises</a> (Vercel)</p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 17v-5M12 17V7M16 17v-8"/></svg><div><h4>Excel and Power BI</h4><p>Practice dashboards</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="wrap" id="background" aria-labelledby="background-title">
     <h2 id="background-title">Background</h2>
-    <ol class="timeline">
-      <li><time datetime="2027">2027</time><div><h3>Graduating in biomedical engineering</h3><p>B.Tech from Vidyalankar Institute of Technology, Mumbai. My CGPA is 9.84 so far.</p></div></li>
-      <li><time datetime="2026">2026</time><div><h3>President, Biomedical Students’ Association</h3><p>Promoted from technical head. I run workshops and events with other colleges.</p></div></li>
-      <li><time datetime="2026-04">April 2026</time><div><h3>Published quickprep</h3><p>A Python package for cleaning medical tables, on PyPI.</p></div></li>
-      <li><time datetime="2024-10">October 2024</time><div><h3>AI Builder Labs</h3><p>Certificate from Hack2skill.</p></div></li>
-      <li><time datetime="2024-08">August 2024</time><div><h3>IEEE student branch</h3><p>Technical head on the web team until 2025. I ran technical workshops.</p></div></li>
-      <li><time datetime="2024">Summer 2024</time><div><h3>GirlScript Summer of Code</h3><p>Open-source contributor, with badges for Postman Challenge, Code Luminary, Git Explorer and Pull Expert.</p></div></li>
-      <li><time datetime="2024-04">April 2024</time><div><h3>Published a paper on pacemakers</h3><p>“Corrosion in Pacemakers: Mechanisms, Implications and Advances in Prevention”, International Journal of Scientific Research in Engineering and Management.</p></div></li>
-      <li><time datetime="2024-03">March 2024</time><div><h3>TCS iON Career Edge</h3><p>Young Professional certificate.</p></div></li>
-    </ol>
-    <div class="extras">
-      <div>
-        <h3>Competitions</h3>
-        <ul>
-          <li>Odoo Hackathon, national finalist</li>
-          <li>Avishkar project competition, district level</li>
-          <li>DJ Sanghvi Hackathon Unplugged 2.0, participant</li>
+    <div class="bento">
+      <article class="panel grad">
+        <p class="big">9.84</p>
+        <h3>CGPA in biomedical engineering</h3>
+        <p>B.Tech, Vidyalankar Institute of Technology, Mumbai. Graduating in 2027.</p>
+      </article>
+      <article class="panel paperwork">
+        <div>
+          <p class="when">April 2024</p>
+          <h3>Published a paper on pacemakers</h3>
+          <p>“Corrosion in Pacemakers: Mechanisms, Implications and Advances in Prevention”, International Journal of Scientific Research in Engineering and Management.</p>
+        </div>
+        <svg viewBox="0 0 220 200" aria-hidden="true"><path class="l" d="M96 52C96 8 170 6 176 52s-40 52-28 92 44 34 52 14M116 52c0-22 34-24 38 4s-60 60-46 104"/><path class="w" d="M42 52h92a16 16 0 0 1 16 16v44c0 40-28 66-62 66s-62-26-62-66V68a16 16 0 0 1 16-16z"/><path class="f" d="M42 52h92a16 16 0 0 1 16 16v18H26V68a16 16 0 0 1 16-16z"/><path class="l" d="M44 128h22l6-10 9 30 10-44 8 34 5-10h22"/><circle class="s" cx="200" cy="156" r="6"/></svg>
+      </article>
+      <article class="panel">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="4.500" cy="10" r="2"/><circle cx="19.500" cy="10" r="2"/><path d="M6 20c0-5 2-7 6-7s6 2 6 7M1.500 18c0-3 1-4 3-4M22.500 18c0-3-1-4-3-4"/></svg>
+        <p class="when">2026</p>
+        <h3>President, Biomedical Students’ Association</h3>
+        <p>Promoted from technical head. I run workshops and events with other colleges.</p>
+      </article>
+      <article class="panel">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+        <p class="when">April 2026</p>
+        <h3>Published quickprep</h3>
+        <p>A Python package for cleaning medical tables, <a href="https://pypi.org/project/quickprep/" target="_blank" rel="noopener">on PyPI</a>.</p>
+      </article>
+      <article class="panel">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v5M8 21h8"/></svg>
+        <p class="when">Competition</p>
+        <h3>Odoo Hackathon, national finalist</h3>
+        <p>Also Avishkar at district level, and DJ Sanghvi Hackathon Unplugged 2.0.</p>
+      </article>
+      <div class="panel half">
+        <h3>Along the way</h3>
+        <ul class="log">
+          <li><time datetime="2024-10">October 2024</time><div><b>AI Builder Labs</b> Certificate from Hack2skill</div></li>
+          <li><time datetime="2024-08">August 2024</time><div><b>IEEE student branch</b> Technical head on the web team until 2025. I ran technical workshops.</div></li>
+          <li><time datetime="2024">Summer 2024</time><div><b>GirlScript Summer of Code</b> Open-source contributor. Badges: Postman Challenge, Code Luminary, Git Explorer, Pull Expert.</div></li>
+          <li><time datetime="2024-03">March 2024</time><div><b>TCS iON Career Edge</b> Young Professional certificate</div></li>
         </ul>
       </div>
-      <div>
+      <div class="panel half">
         <h3>Certificates</h3>
-        <ul>
-          <li><a href="https://coursera.org/share/93b85f413b2c96440cf18fc76ef29044" target="_blank" rel="noopener">Supervised Machine Learning, DeepLearning.AI on Coursera</a></li>
-          <li><a href="https://badgr.com/public/assertions/U8eQhv7tQk6Q_ZjJ96s4lQ" target="_blank" rel="noopener">Postman API Fundamentals, Student Expert</a></li>
-          <li>Tata Group data visualisation, on Forage</li>
-          <li>Introduction to IoT and Embedded Systems</li>
+        <ul class="certs">
+          <li><a href="https://coursera.org/share/93b85f413b2c96440cf18fc76ef29044" target="_blank" rel="noopener"><b>Supervised Machine Learning</b></a> DeepLearning.AI on Coursera</li>
+          <li><a href="https://badgr.com/public/assertions/U8eQhv7tQk6Q_ZjJ96s4lQ" target="_blank" rel="noopener"><b>Postman API Fundamentals</b></a> Student Expert</li>
+          <li><b>Data visualisation</b> Tata Group, on Forage</li>
+          <li><b>Introduction to IoT and Embedded Systems</b></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="resume" aria-labelledby="resume-title">
+    <div class="print-grid">
+      <div class="print-text">
+        <h2 id="resume-title">Your report is ready</h2>
+        <p>My résumé, on one page. Open the printout to read it full size.</p>
+        <p class="actions">
+          <a class="btn" href="assets/Harsh_Resume-1.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a>
+          <a href="assets/Harsh_Resume-1.pdf" download="Harsh-Pawar-Resume.pdf">Download it</a>
+        </p>
+      </div>
+      <div class="recorder" id="recorder">
+        <div class="machine">
+          <div class="screen">
+            <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52h30l6-6 6 6h6l4 6 7-46 7 54 4-14h10l9-10 10 10h31l6-6 6 6h6l4 6 7-46 7 54 4-14h10l9-10 10 10h31l6-6 6 6h6l4 6 7-46 7 54 4-14h20"/></svg>
+            <dl><div><dt>CGPA</dt><dd>9.84</dd></div><div><dt>Projects</dt><dd>18</dd></div><div><dt>Class of</dt><dd>2027</dd></div></dl>
+          </div>
+          <div class="controls">
+            <p id="printState"><i></i><span role="status">Printed</span></p>
+            <button type="button" id="printGo" hidden>Print again</button>
+          </div>
+          <div class="slot"></div>
+        </div>
+        <div class="feed"><a class="sheet" href="assets/Harsh_Resume-1.pdf" target="_blank" rel="noopener"><img src="assets/resume.webp" width="1105" height="1430" loading="lazy" alt="Harsh Pawar’s one-page résumé. Opens the PDF."></a></div>
       </div>
     </div>
   </section>
@@ -340,8 +397,8 @@ clean_df, recipe = clean(
       <div>
         <h2 id="contact-title">Hiring, or working on something in healthcare?</h2>
         <p>I’m looking for machine learning and data analyst roles, internships included. I’m based in Kalyan, near Mumbai.</p>
-        <p>Email is the quickest way to reach me: <a href="mailto:kcharshpawar@gmail.com">kcharshpawar@gmail.com</a></p>
-        <p class="actions"><a class="btn" href="assets/Harsh_Resume-1.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a><a href="https://www.linkedin.com/in/harsh-pawar-biomengineer" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p>Email is the quickest way to reach me: kcharshpawar@gmail.com</p>
+        <p class="actions"><a class="btn" href="mailto:kcharshpawar@gmail.com">Email me</a><a href="https://www.linkedin.com/in/harsh-pawar-biomengineer" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
       <form class="rx" id="rx" novalidate hidden>
         <div class="rx-head"><span aria-hidden="true">℞</span><p>A note for Harsh</p></div>

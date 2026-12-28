@@ -5,7 +5,7 @@
 const PARTS = [[0, 0, 31421, 377052, 185622], [1, 748296, 10452, 873720, 62415], [2, 998552, 13850, 1164752, 78528], [3, 1321808, 13576, 1484720, 80892], [4, 1646504, 3906, 1693376, 23058], [5, 1739492, 452, 1744916, 2700], [6, 1750316, 2290, 1777796, 13428], [7, 1804652, 303, 1808288, 1584], [8, 1811456, 51, 1812068, 195]];
 // parts: 0 bones, 1 skin, 2 arteries, 3 brain, 4 heart, 5 stomach, 6 left foot, 7 scalp, 8 breast
 const LOOK = { 0: [.55, .7, 1, .34], 1: [.45, .62, 1, .17], 2: [.95, .45, .5, .1], 3: [.6, .7, 1, .035], 4: [1, .5, .55, .22], 5: [.6, .75, 1, .16], 6: [.55, .7, 1, .3], 7: [.45, .62, 1, .17], 8: [.45, .62, 1, .17] };
-const GLOW = { 2: .5, 3: .15, 4: .45, 5: .8, 6: .85, 7: 1.1, 8: 1.3 };
+const GLOW = { 2: .5, 3: .15, 4: .9, 5: .8, 6: .85, 7: 1.1, 8: 1.3 };
 const LIT = [1, .45, .3];
 // project id: [part to light, pin position on the body]
 const PINS = {
@@ -43,14 +43,17 @@ export async function start(plate) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
 
   const pins = [...plate.querySelectorAll(".pin")].map(g => ({ g, at: PINS[g.dataset.pin][1], line: g.querySelector("path"), dot: g.querySelector("g"), end: g.dataset.end.split(" ").map(Number) }));
-  let angle = 0, goal = 0, lit = null, frame = 0, last = 0;
+  let angle = 0, goal = 0, lit = null, frame = 0, last = 0, seen = false;
+  // Heart glow through one beat, 0 to 1: a quick rise, then a slower fall
+  const HEART = 4, beating = () => seen && plate.dataset.bpm > 0;
+  const beat = () => { if (!beating()) return 0; const t = performance.now() / 60000 * plate.dataset.bpm % 1; return t < .12 ? t / .12 : Math.exp(-(t - .12) * 6); };
 
   const draw = () => {
     const c = Math.cos(angle), s = Math.sin(angle);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(un.r, c, s);
     const dim = Math.max(...parts.map(p => p.on));
     for (const p of parts) {
-      const [r, g, b, a] = LOOK[p.id], k = p.on, fade = 1 - .45 * dim * (1 - k), A = (a + ((GLOW[p.id] || a) - a) * k) * fade;
+      const [r, g, b, a] = LOOK[p.id], k = p.id === HEART ? Math.max(p.on, beat()) : p.on, fade = 1 - .45 * dim * (1 - k), A = (a + ((GLOW[p.id] || a) - a) * k) * fade;
       gl.uniform4f(un.c, r + (LIT[0] - r) * k, g + (LIT[1] - g) * k, b + (LIT[2] - b) * k, A);
       gl.bindBuffer(gl.ARRAY_BUFFER, p.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.i);
       gl.vertexAttribPointer(at.p, 3, gl.SHORT, true, 12, 0); gl.vertexAttribPointer(at.n, 3, gl.BYTE, true, 12, 8);
@@ -66,8 +69,9 @@ export async function start(plate) {
     const dt = Math.min(50, now - last); last = now;
     const ease = 1 - Math.exp(-dt / 160);
     angle += (goal - angle) * (dragging ? 1 : 1 - Math.exp(-dt / 420));
-    let busy = Math.abs(goal - angle) > .002;
-    if (!busy) angle = goal;
+    const turning = Math.abs(goal - angle) > .002;
+    let busy = turning || beating();
+    if (!turning) angle = goal;
     for (const p of parts) {
       const t = p.id === lit ? 1 : 0; p.on += (t - p.on) * ease;
       if (Math.abs(t - p.on) > .01) busy = true; else p.on = t;
@@ -90,6 +94,14 @@ export async function start(plate) {
   canvas.addEventListener("webglcontextlost", () => plate.classList.remove("live"));
   plate.addEventListener("light", e => { lit = PINS[e.detail]?.[0] ?? null; wake(); });
 
+  const note = document.getElementById("heartNote");
+  const pace = () => {
+    if (!plate.dataset.bpm) return;
+    note.textContent = `The heart is beating at your ${plate.dataset.bpm} beats per minute.`;
+    note.hidden = false; wake();
+  };
+  plate.addEventListener("bpm", pace); pace();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
   new ResizeObserver(size).observe(canvas);
   size();
   // One turn on arrival, then it holds still

@@ -2,6 +2,32 @@
   const $ = id => document.getElementById(id);
   const press = (group, btn) => group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
 
+  /* ---- Header: an ECG line drawn as you scroll, one beat per section ---- */
+  const line = $("progress"), links = [...document.querySelectorAll(".bar nav a")];
+  const marks = [...document.querySelectorAll("main > section[id]:not(.hero)")];
+  let tops = [], range = 1, queued = false;
+  const onScroll = () => {
+    queued = false;
+    const y = scrollY, done = Math.min(1, Math.max(0, y / range));
+    line.style.clipPath = `inset(-10px ${(1 - done) * 100}% -10px 0)`;
+    // More projects and the résumé have no nav link of their own
+    let here = "";
+    marks.forEach((m, i) => { if (y >= tops[i] - innerHeight * .35) here = { projects: "work", resume: "background" }[m.id] || m.id; });
+    if (done > .995) here = "contact";
+    links.forEach(a => a.hash === "#" + here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  const measure = () => {
+    const w = document.documentElement.clientWidth;
+    range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    tops = marks.map(m => m.getBoundingClientRect().top + scrollY - 60);
+    const beats = tops.map(t => Math.min(w - 14, t / range * w - 12));
+    line.firstElementChild.setAttribute("d", "M0 16" + beats.map(x => `H${(x - 12).toFixed(1)}l4 -2 4 2 2 1 4 -15 4 17 3 -3`).join("") + `H${w}`);
+    onScroll();
+  };
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize", measure);
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
   /* ---- Marathi results: point at a cell to read it as a sentence ---- */
   const matrix = $("matrix"), note = $("matrixNote"), summary = note.textContent;
   const names = ["negative", "neutral", "positive"];
@@ -36,6 +62,14 @@
   plate.addEventListener("pointerover", light);
   plate.addEventListener("focusin", light);
   plate.addEventListener("pointerleave", light);
+
+  // A measured pulse from the ECG strip sets the pace of the heart in the 3D body
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  addEventListener("pulse", e => {
+    if (still) return;
+    plate.dataset.bpm = e.detail;
+    plate.dispatchEvent(new Event("bpm"));
+  });
 
   // The 3D model is about 1.8 MB, so fetch it only when the section is close
   new IntersectionObserver((seen, io) => {
@@ -147,6 +181,30 @@
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("findKey").textContent = "⌘ K";
   $("findOpen").hidden = false;
+
+  /* ---- Résumé: prints once when it scrolls into view, then on request ---- */
+  const rec = $("recorder"), sheet = rec.querySelector(".sheet"), wave = rec.querySelector(".screen svg"), go2 = $("printGo");
+  const label = t => { $("printState").lastElementChild.textContent = t; };
+  let job;
+  const print = () => {
+    if (job) return;
+    const ms = 4200, lines = 46;
+    rec.classList.add("printing"); label("Printing…"); go2.disabled = true;
+    // Paper feeds line by line, in uneven pulls like a real print head
+    const frames = Array.from({ length: lines + 1 }, (_, i) => ({ transform: `translateY(${-101 * (1 - i / lines)}%)`, easing: i % 6 === 5 ? "ease-out" : "steps(2)" }));
+    wave.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] }, { duration: ms / 3, iterations: 3 });
+    job = sheet.animate(frames, { duration: ms, fill: "backwards" });
+    job.finished.catch(() => {}).then(() => { job = null; rec.classList.remove("printing"); label("Printed"); go2.disabled = false; });
+  };
+  if (!still) {
+    go2.hidden = false; go2.addEventListener("click", print);
+    sheet.style.transform = "translateY(-101%)"; label("Ready");
+    new IntersectionObserver((seen, io) => {
+      if (!seen[0].isIntersecting) return;
+      io.disconnect(); print(); sheet.style.transform = "";
+    }, { threshold: 1 }).observe(rec.querySelector(".machine"));
+    sheet.addEventListener("focus", () => { sheet.style.transform = ""; });
+  }
 
   /* ---- Contact note ---- */
   const form = $("rx"), msg = $("rxMsg"), err = $("rxErr"), out = $("rxStatus");
