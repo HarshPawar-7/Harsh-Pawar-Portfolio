@@ -20,6 +20,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly works too, exce
 | `js/site.js` | Scroll-drawn ECG line in the header, results table, robot views, project filter, résumé printer, Find (Ctrl K), contact note |
 | `js/marathi-model.js` | Runs the Marathi classifier in the browser, using `assets/model/` (derived from L3Cube-MahaSent, a research dataset) |
 | `js/body.js` | The 3D body, whose heart beats at a tapped pulse. Model from BodyParts3D, CC BY 4.0: keep the credit line under it |
+| `js/levora.js` | The Levora study-room preview. Uses the same 3D body |
 | `assets/` | Images and the Anek typeface (Ek Type, SIL Open Font License) |
 
 ## Common edits

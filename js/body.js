@@ -17,8 +17,8 @@ void main(){vec3 q=p*1.024;vec3 a=vec3(q.x*r.x+q.z*r.y,q.y,q.z*r.x-q.x*r.y);floa
 f=1.-abs(z);gl_Position=vec4(a.x*355./210.,a.y*355./375.,-a.z*.5,1.-a.z*.12);}`;
 const FS = `precision mediump float;varying float f;uniform vec4 c;void main(){float g=.1+pow(clamp(f,0.,1.),1.7);gl_FragColor=vec4(c.rgb*c.a*g,0.);}`;
 
-export async function start(plate) {
-  const canvas = plate.querySelector("canvas"), slider = document.getElementById("turn");
+// Loads the model into a canvas. draw(angle, lit, shown) takes 0 to 1 per part id
+export async function rig(canvas) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return;
   const res = await fetch(new URL("../assets/body/body.bin", import.meta.url));
@@ -41,6 +41,30 @@ export async function start(plate) {
   });
   gl.enableVertexAttribArray(at.p); gl.enableVertexAttribArray(at.n);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  return {
+    parts,
+    draw(angle, lit, shown) {
+      const c = Math.cos(angle), s = Math.sin(angle);
+      gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(un.r, c, s);
+      const dim = Math.max(...parts.map(p => lit[p.id]));
+      for (const p of parts) {
+        const [r, g, b, a] = LOOK[p.id], k = lit[p.id], fade = (1 - .45 * dim * (1 - k)) * (shown ? shown[p.id] : 1);
+        if (fade < .01) continue;
+        const A = (a + ((GLOW[p.id] || a) - a) * k) * fade;
+        gl.uniform4f(un.c, r + (LIT[0] - r) * k, g + (LIT[1] - g) * k, b + (LIT[2] - b) * k, A);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.i);
+        gl.vertexAttribPointer(at.p, 3, gl.SHORT, true, 12, 0); gl.vertexAttribPointer(at.n, 3, gl.BYTE, true, 12, 8);
+        gl.drawElements(gl.TRIANGLES, p.ic, gl.UNSIGNED_SHORT, 0);
+      }
+    }
+  };
+}
+
+export async function start(plate) {
+  const canvas = plate.querySelector("canvas"), slider = document.getElementById("turn");
+  const body = await rig(canvas);
+  if (!body) return;
+  const parts = body.parts;
 
   const pins = [...plate.querySelectorAll(".pin")].map(g => ({ g, at: PINS[g.dataset.pin][1], line: g.querySelector("path"), dot: g.querySelector("g"), end: g.dataset.end.split(" ").map(Number) }));
   let angle = 0, goal = 0, lit = null, frame = 0, last = 0, seen = false;
@@ -49,16 +73,8 @@ export async function start(plate) {
   const beat = () => { if (!beating()) return 0; const t = performance.now() / 60000 * plate.dataset.bpm % 1; return t < .12 ? t / .12 : Math.exp(-(t - .12) * 6); };
 
   const draw = () => {
-    const c = Math.cos(angle), s = Math.sin(angle);
-    gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(un.r, c, s);
-    const dim = Math.max(...parts.map(p => p.on));
-    for (const p of parts) {
-      const [r, g, b, a] = LOOK[p.id], k = p.id === HEART ? Math.max(p.on, beat()) : p.on, fade = 1 - .45 * dim * (1 - k), A = (a + ((GLOW[p.id] || a) - a) * k) * fade;
-      gl.uniform4f(un.c, r + (LIT[0] - r) * k, g + (LIT[1] - g) * k, b + (LIT[2] - b) * k, A);
-      gl.bindBuffer(gl.ARRAY_BUFFER, p.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.i);
-      gl.vertexAttribPointer(at.p, 3, gl.SHORT, true, 12, 0); gl.vertexAttribPointer(at.n, 3, gl.BYTE, true, 12, 8);
-      gl.drawElements(gl.TRIANGLES, p.ic, gl.UNSIGNED_SHORT, 0);
-    }
+    const c = Math.cos(angle), s = Math.sin(angle), lift = beat();
+    body.draw(angle, Object.fromEntries(parts.map(p => [p.id, p.id === HEART ? Math.max(p.on, lift) : p.on])));
     for (const { at: [x, y, z], line, dot, end: [ex, ey] } of pins) {
       const w = 1 - (z * c - x * s) * .12, px = (x * c + z * s) * 355 / w, py = 375 - y * 355 / w;
       dot.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)})`);

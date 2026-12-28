@@ -78,6 +78,13 @@
     import("./body.js").then(m => m.start(plate)).catch(() => {}); // the still image stays if this fails
   }, { rootMargin: "300px" }).observe(plate);
 
+  /* ---- Levora preview: loaded only when it is close ---- */
+  new IntersectionObserver((seen, io) => {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    import("./levora.js").then(m => m.start($("levoraStage"))).catch(() => {});
+  }, { rootMargin: "500px" }).observe($("levora"));
+
   /* ---- Try the Marathi model ---- */
   const box = $("tryText"), verdict = $("verdict"), rows = [...$("odds").children], goBtn = $("tryGo");
   let model;
